@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maaz Ali — CS Student & Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --blue-dim: #1d4ed8;
+      --blue-glow: rgba(37, 99, 235, 0.18);
+      --blue-glow-strong: rgba(37, 99, 235, 0.35);
+    }
+
+    [data-theme="dark"] {
+      --bg: #080c14;
+      --bg2: #0d1320;
+      --bg3: #111827;
+      --surface: #141c2e;
+      --surface2: #1a2540;
+      --border: rgba(37,99,235,0.18);
+      --border-subtle: rgba(255,255,255,0.06);
+      --text: #f0f4ff;
+      --text-muted: #8b9cbf;
+      --text-dim: #4a5a7a;
+      --tag-bg: rgba(37,99,235,0.12);
+      --tag-text: #93c5fd;
+      --nav-bg: rgba(8,12,20,0.85);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7ff;
+      --bg2: #eef1fb;
+      --bg3: #e8edf8;
+      --surface: #ffffff;
+      --surface2: #f0f4ff;
+      --border: rgba(37,99,235,0.2);
+      --border-subtle: rgba(0,0,0,0.07);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --tag-bg: rgba(37,99,235,0.08);
+      --tag-text: #1d4ed8;
+      --nav-bg: rgba(245,247,255,0.88);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* ── GRID LINES ── */
+    [data-theme="dark"] body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      backdrop-filter: blur(20px) saturate(1.5);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--blue-light); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue-light); }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 1rem;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue-light); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 64px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--blue-light);
+      border: 1px solid var(--border);
+      background: var(--tag-bg);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--blue-light) 0%, #60a5fa 50%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 0 24px var(--blue-glow-strong);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 32px var(--blue-glow-strong);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-links {
+      display: flex; gap: 1.2rem;
+    }
+
+    .hero-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .hero-link svg { width: 15px; height: 15px; }
+    .hero-link:hover { color: var(--blue-light); }
+
+    /* status card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      min-width: 240px;
+      display: flex; flex-direction: column; gap: 1.2rem;
+      box-shadow: 0 8px 40px var(--blue-glow);
+    }
+
+    .card-stat {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+
+    .card-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-light);
+      line-height: 1;
+    }
+
+    .card-stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .card-status {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 2.5s ease infinite;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 540px;
+    }
+
+    .section-hdr { margin-bottom: 3rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { padding: 6rem 0; }
+
+    .timeline {
+      display: flex; flex-direction: column; gap: 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+    }
+
+    .tl-item {
+      padding: 0 0 3rem 2.5rem;
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .tl-item.visible { opacity: 1; transform: none; }
+
+    .tl-dot {
+      position: absolute; left: -5px; top: 6px;
+      width: 11px; height: 11px;
+      background: var(--blue);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 12px var(--blue-glow-strong);
+    }
+
+    .tl-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-company {
+      font-size: 0.88rem;
+      color: var(--blue-light);
+      margin-bottom: 1rem;
+    }
+
+    .tl-points {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .tl-points li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .tl-points li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--blue-light);
+      font-size: 0.8rem;
+    }
+
+    /* ── OPEN SOURCE ── */
+    #opensource { padding: 6rem 0; background: var(--bg2); }
+
+    .oss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .oss-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: all 0.25s;
+      opacity: 0; transform: translateY(20px);
+    }
+
+    .oss-card.visible { opacity: 1; transform: none; }
+    .oss-card:hover { border-color: var(--blue); box-shadow: 0 8px 32px var(--blue-glow); transform: translateY(-4px); }
+
+    .oss-repo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .oss-stack {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--blue-light);
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .oss-items {
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+
+    .oss-item {
+      background: var(--surface2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .oss-item-title {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-merged { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+    .badge-review { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .badge-bug    { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+    .oss-item-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 7px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover { border-color: var(--blue); color: var(--blue-light); }
+    .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 0 16px var(--blue-glow-strong); }
+
+    .proj-card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+
+    .proj-gh-link {
+      color: var(--text-dim);
+      transition: color 0.2s;
+      text-decoration: none;
+      display: flex; align-items: center;
+    }
+
+    .proj-gh-link:hover { color: var(--blue-light); }
+
+    .proj-card.hidden { display: none; }
+
+    /* ── PROJECTS ── */
+    #projects { padding: 6rem 0; }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.25s;
+      opacity: 0; transform: translateY(20px);
+      display: flex; flex-direction: column;
+    }
+
+    .proj-card.visible { opacity: 1; transform: none; }
+    .proj-card:hover { border-color: var(--blue); box-shadow: 0 8px 32px var(--blue-glow); transform: translateY(-4px); }
+
+    .proj-icon {
+      width: 44px; height: 44px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .proj-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .proj-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .proj-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── SKILLS ── */
+    #skills { padding: 6rem 0; background: var(--bg2); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.8rem;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.4s;
+    }
+
+    .skill-group.visible { opacity: 1; transform: none; }
+    .skill-group:hover { border-color: var(--border); }
+
+    .skill-group-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .skill-group-title span {
+      font-size: 1.1rem;
+    }
+
+    .skill-tags {
+      display: flex; flex-wrap: wrap; gap: 7px;
+    }
+
+    /* ── EDUCATION ── */
+    #education { padding: 6rem 0; }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      box-shadow: 0 4px 32px var(--blue-glow);
+      max-width: 700px;
+    }
+
+    .edu-icon {
+      width: 56px; height: 56px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-school {
+      color: var(--blue-light);
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CONTACT ── */
+    #contact { padding: 6rem 0 8rem; text-align: center; }
+
+    .contact-box {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .contact-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .contact-link svg { width: 18px; height: 18px; }
+    .contact-link:hover { border-color: var(--blue); color: var(--blue-light); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    [data-theme="dark"] .orb-1 {
+      width: 500px; height: 500px;
+      background: rgba(37,99,235,0.08);
+      top: -100px; right: -100px;
+    }
+
+    [data-theme="dark"] .orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(37,99,235,0.06);
+      bottom: 200px; left: -100px;
+    }
+
+    [data-theme="light"] .orb-1 {
+      width: 500px; height: 500px;
+      background: rgba(37,99,235,0.06);
+      top: -100px; right: -100px;
+    }
+
+    [data-theme="light"] .orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(37,99,235,0.04);
+      bottom: 200px; left: -100px;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .edu-card { flex-direction: column; gap: 1rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    /* scroll reveal delays */
+    .oss-card:nth-child(2) { transition-delay: 0.1s; }
+    .oss-card:nth-child(3) { transition-delay: 0.2s; }
+    .proj-card:nth-child(2) { transition-delay: 0.1s; }
+    .proj-card:nth-child(3) { transition-delay: 0.2s; }
+    .skill-group:nth-child(2) { transition-delay: 0.08s; }
+    .skill-group:nth-child(3) { transition-delay: 0.16s; }
+    .skill-group:nth-child(4) { transition-delay: 0.24s; }
+    .skill-group:nth-child(5) { transition-delay: 0.32s; }
+  </style>
+</head>
+<body>
+
+<!-- Glow orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">M<span>.</span>Ali</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#opensource">Open Source</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-btn" id="themeToggle" title="Toggle theme">☀️</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">CS Student & Developer — Islamabad, PK</div>
+        <h1 class="hero-name">
+          Maaz<br><span class="highlight">Ali</span>
+        </h1>
+        <p class="hero-sub">
+          CS student at <strong>FAST-NUCES</strong> building at the intersection of 
+          <strong>DevOps</strong>, <strong>ML/AI</strong>, and <strong>open source</strong>. 
+          Contributing to production Python libraries and deploying cloud-native systems.
+        </p>
+        <div class="hero-ctas">
+          <a href="mailto:maazali8460@gmail.com" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Get in Touch
+          </a>
+          <a href="https://github.com/MaazAli8460" target="_blank" class="btn-outline">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="hero-links">
+          <a href="https://linkedin.com/in/maaz-ali-8460-helloworld" target="_blank" class="hero-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            linkedin/maaz-ali-8460-helloworld
+          </a>
+          <a href="mailto:maazali8460@gmail.com" class="hero-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            maazali8460@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- stats card -->
+      <div class="hero-card">
+        <div class="card-stat">
+          <div class="card-stat-num">3+</div>
+          <div class="card-stat-label">PRs Merged / Under Review</div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-stat">
+          <div class="card-stat-num">6+</div>
+          <div class="card-stat-label">OSS Issues Reported</div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-stat">
+          <div class="card-stat-num">2</div>
+          <div class="card-stat-label">Internships</div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-status">
+          <div class="status-dot"></div>
+          Available for opportunities
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-hdr">
+      <div class="section-label">// 01 — experience</div>
+      <h2 class="section-title">Where I've Worked</h2>
+      <p class="section-sub">Real-world engineering across DevOps and backend development.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">07/2025 – 08/2025</div>
+        <div class="tl-role">DevOps Engineer Intern</div>
+        <div class="tl-company">Emumba · Islamabad, Pakistan</div>
+        <ul class="tl-points">
+          <li>Performed end-to-end software automation using AWS services including EC2, Lambda, Scheduler, and SSM.</li>
+          <li>Built understanding of deployment pipelines and monitoring through hands-on team collaboration.</li>
+          <li>Worked with DevOps tooling and best practices in a production engineering environment.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">07/2024 – 08/2024</div>
+        <div class="tl-role">Python Developer Intern</div>
+        <div class="tl-company">AARSOL (Pvt) Ltd. · Islamabad, Pakistan</div>
+        <ul class="tl-points">
+          <li>Developed custom modules for the Odoo ERP system using Python and Flask, enhancing client-specific functionality across inventory, sales, and HR.</li>
+          <li>Gained production experience with Odoo and PostgreSQL in a fast-moving client delivery context.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section id="opensource">
+  <div class="container">
+    <div class="section-hdr">
+      <div class="section-label">// 02 — open source</div>
+      <h2 class="section-title">OSS Contributions</h2>
+      <p class="section-sub">Contributing to production Python libraries sponsored by <a href="https://gcos.ai" target="_blank" style="color:var(--blue-light);text-decoration:none;">GC.OS</a> — fixing real bugs, shipping features, and reporting issues in globally-used ML packages.</p>
+    </div>
+
+    <!-- GC.OS Banner -->
+    <div class="gcos-banner">
+      <div class="gcos-logo">GC.OS</div>
+      <div class="gcos-content">
+        <div class="gcos-title">German Centre for Open Source AI</div>
+        <div class="gcos-desc">GC.OS (gcos.ai) is a non-profit organisation advancing democratically governed, open-source AI software for the benefit of society. It sponsors and stewards a portfolio of foundational Python ML libraries — including <strong>sktime</strong> and <strong>skpro</strong> — used by thousands of researchers and practitioners worldwide. <strong>prophetverse</strong> is an incubating project within this ecosystem, built on top of sktime and numpyro for structured Bayesian time series forecasting.</div>
+      </div>
+    </div>
+
+    <div class="oss-grid">
+
+      <!-- skpro -->
+      <div class="oss-card">
+        <div class="oss-card-hdr">
+          <div>
+            <div class="oss-repo">skpro</div>
+            <div class="oss-stack">Python · scikit-learn API · Probabilistic ML</div>
+          </div>
+          <a href="https://github.com/sktime/skpro" target="_blank" class="proj-gh-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <p class="oss-para">skpro is a GC.OS-sponsored library for supervised probabilistic prediction in Python, providing scikit-learn-compatible interfaces for tabular probabilistic regressors, survival analysis, and probabilistic evaluation metrics like CRPS. It underpins the broader sktime ecosystem. My contributions targeted critical bugs in the hyperparameter search layer — the engine users rely on for model selection in production pipelines.</p>
+        <div class="oss-links-row">
+          <a href="https://github.com/sktime/skpro/pulls?q=is%3Apr+author%3AMaazAli8460" target="_blank" class="oss-ext-link">View my PRs →</a>
+          <a href="https://github.com/sktime/skpro/issues?q=is%3Aissue+author%3AMaazAli8460" target="_blank" class="oss-ext-link">View my Issues →</a>
+        </div>
+        <div class="oss-items">
+          <div class="oss-item">
+            <div class="oss-item-title">
+              <a href="https://github.com/sktime/skpro/pull/1010" target="_blank" style="color:inherit;text-decoration:none;">PR #1010</a>
+              <span class="badge badge-review">Under Review</span>
+            </div>
+            <div class="oss-item-desc">Fixed <code>GridSearchCV</code> crash when <code>scoring=None</code> by defaulting to CRPS, resolving an <code>AttributeError</code> that broke probabilistic model evaluation. (<a href="https://github.com/sktime/skpro/issues/1009" target="_blank" style="color:var(--blue-light)">Issue #1009</a>)</div>
+          </div>
+          <div class="oss-item">
+            <div class="oss-item-title">
+              <a href="https://github.com/sktime/skpro/pull/1015" target="_blank" style="color:inherit;text-decoration:none;">PR #1015</a>
+              <span class="badge badge-review">Under Review</span>
+            </div>
+            <div class="oss-item-desc">Fixed <code>RandomizedSearchCV</code> API mismatch — the <code>backend</code> parameter was documented but missing from the constructor, causing silent failures in search runs. (<a href="https://github.com/sktime/skpro/issues/1013" target="_blank" style="color:var(--blue-light)">Issue #1013</a>)</div>
+          </div>
+          <div class="oss-item">
+            <div class="oss-item-title">
+              2 Issues Reported <span class="badge badge-bug">Issues</span>
+            </div>
+            <div class="oss-item-desc">Identified and reported 2 open bugs in the skpro library improving API reliability and documentation accuracy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- prophetverse -->
+      <div class="oss-card">
+        <div class="oss-card-hdr">
+          <div>
+            <div class="oss-repo">prophetverse</div>
+            <div class="oss-stack">Python · JAX / numpyro · Bayesian Forecasting</div>
+          </div>
+          <a href="https://github.com/felipeangelimvieira/prophetverse" target="_blank" class="proj-gh-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <p class="oss-para">prophetverse is an incubating GC.OS project that extends and generalises Facebook's Prophet model using JAX and numpyro for full Bayesian inference. Built on the sktime interface, it is designed for Marketing Mix Modeling and interpretable structured forecasting with custom priors and non-linear exogenous effects. My contributions expanded the seasonality API and hardened error handling across the library.</p>
+        <div class="oss-links-row">
+          <a href="https://github.com/felipeangelimvieira/prophetverse/pulls?q=is%3Apr+is%3Aclosed+author%3AMaazAli8460" target="_blank" class="oss-ext-link">View my PRs →</a>
+          <a href="https://github.com/felipeangelimvieira/prophetverse/issues?q=is%3Aissue+author%3AMaazAli8460" target="_blank" class="oss-ext-link">View my Issues →</a>
+        </div>
+        <div class="oss-items">
+          <div class="oss-item">
+            <div class="oss-item-title">
+              <a href="https://github.com/felipeangelimvieira/prophetverse/pull/342" target="_blank" style="color:inherit;text-decoration:none;">PR #342</a>
+              <span class="badge badge-merged">Merged ✓</span>
+            </div>
+            <div class="oss-item-desc">Implemented optional <code>start_period</code> and <code>end_period</code> parameters for <code>LinearFourierSeasonality</code>, enabling time-bounded seasonality modelling for campaigns and events. (<a href="https://github.com/felipeangelimvieira/prophetverse/issues/234" target="_blank" style="color:var(--blue-light)">Issue #234</a>)</div>
+          </div>
+          <div class="oss-item">
+            <div class="oss-item-title">
+              3 Issues Reported <span class="badge badge-bug">Issues</span>
+            </div>
+            <div class="oss-item-desc">
+              Reported a broken 404 link in contributing guidelines (<a href="https://github.com/felipeangelimvieira/prophetverse/issues/343" target="_blank" style="color:var(--blue-light)">#343</a>), an unsafe bare <code>assert</code> used for input validation in <code>CoupledExactLikelihood</code> (<a href="https://github.com/felipeangelimvieira/prophetverse/issues/347" target="_blank" style="color:var(--blue-light)">#347</a>), and a missing <code>None</code> guard in <code>predict()</code> for column paths (<a href="https://github.com/felipeangelimvieira/prophetverse/issues/348" target="_blank" style="color:var(--blue-light)">#348</a>).
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-hdr">
+      <div class="section-label">// 03 — projects</div>
+      <h2 class="section-title">Things I've Built</h2>
+      <p class="section-sub">From cloud-native deployments to AI research and desktop apps. <a href="https://github.com/MaazAli8460?tab=repositories" target="_blank" style="color:var(--blue-light);text-decoration:none;">View all 37 repos on GitHub →</a></p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ai-ml">AI / ML</button>
+      <button class="filter-btn" data-filter="devops">DevOps</button>
+      <button class="filter-btn" data-filter="development">Development</button>
+      <button class="filter-btn" data-filter="games">Games</button>
+      <button class="filter-btn" data-filter="systems">Systems / OS</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+
+      <!-- AI / ML -->
+      <div class="proj-card" data-cats="ai-ml">
+        <div class="proj-card-top">
+          <div class="proj-icon">📈</div>
+          <a href="https://github.com/Huzaifanasir95/financial-timeseries-generation" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Financial Time-Series Generation</div>
+        <div class="proj-desc">Comparative study of generative vs. traditional models across 25 assets (indices, stocks, crypto, commodities). Implemented ARIMA, LSTM, Prophet, TimeGAN, and Diffusion (DDPM) forecasting pipelines with comprehensive evaluation.</div>
+        <div class="proj-tags">
+          <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">ARIMA</span>
+          <span class="tag">LSTM</span><span class="tag">TimeGAN</span><span class="tag">DDPM</span><span class="tag">Prophet</span>
+        </div>
+      </div>
+
+      <!-- DEVOPS -->
+      <div class="proj-card" data-cats="devops">
+        <div class="proj-card-top">
+          <div class="proj-icon">☁️</div>
+          <a href="https://github.com/Huzaifanasir95/Microservices-based-E-Commerce-App" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Microservices E-Commerce App</div>
+        <div class="proj-desc">Cloud-native microservices demo (Online Boutique) extended with local Kubernetes, AWS EKS cloud deployment, and GitOps-based continuous delivery using ArgoCD. 11-tier architecture.</div>
+        <div class="proj-tags">
+          <span class="tag">Ansible</span><span class="tag">ArgoCD</span><span class="tag">AWS EKS</span>
+          <span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">GitOps</span>
+        </div>
+      </div>
+
+      <!-- DEVELOPMENT -->
+      <div class="proj-card" data-cats="development">
+        <div class="proj-card-top">
+          <div class="proj-icon">💪</div>
+          <a href="https://github.com/MaazAli8460/Flex-Trainer" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Flex Trainer ⭐</div>
+        <div class="proj-desc">Windows Forms application (.NET Framework) for gym management with C# frontend and SQL Server backend. Handles account management, trainers, meals, and workout tracking.</div>
+        <div class="proj-tags">
+          <span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Windows Forms</span><span class="tag">SQL Server</span>
+        </div>
+      </div>
+
+      <!-- DEVELOPMENT -->
+      <div class="proj-card" data-cats="development">
+        <div class="proj-card-top">
+          <div class="proj-icon">🛒</div>
+          <a href="https://github.com/Eshahmeer/node-react-ecommerce-internship2025" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Node + React E-Commerce</div>
+        <div class="proj-desc">Full-stack Amazon-like e-commerce website built during internship at Emumba. Features product listings, cart, orders, and user authentication with a Node.js/Express backend and React frontend.</div>
+        <div class="proj-tags">
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+
+      <!-- DEVELOPMENT -->
+      <div class="proj-card" data-cats="development">
+        <div class="proj-card-top">
+          <div class="proj-icon">🎟️</div>
+          <a href="https://github.com/Huzaifanasir95/S4067-Assgt-EventBooking-i221053-Huzaifa-Nasir" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Event Booking System</div>
+        <div class="proj-desc">Microservices-based event booking platform built as a university assignment. Handles event listings, seat reservations, and booking management with a JavaScript/TypeScript stack.</div>
+        <div class="proj-tags">
+          <span class="tag">JavaScript</span><span class="tag">Microservices</span><span class="tag">Node.js</span>
+        </div>
+      </div>
+
+      <!-- DEVELOPMENT -->
+      <div class="proj-card" data-cats="development">
+        <div class="proj-card-top">
+          <div class="proj-icon">🔍</div>
+          <a href="https://github.com/Huzaifanasir95/Lost-Found-Web-Portal-for-University-Students" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Lost & Found Portal</div>
+        <div class="proj-desc">Web portal for university students to report and find lost items on campus. Built with TypeScript, featuring item listings, photo uploads, and claim management system.</div>
+        <div class="proj-tags">
+          <span class="tag">TypeScript</span><span class="tag">Web Portal</span><span class="tag">University</span>
+        </div>
+      </div>
+
+      <!-- AI / ML placeholder cards from resume skills -->
+      <div class="proj-card" data-cats="ai-ml">
+        <div class="proj-card-top">
+          <div class="proj-icon">🤖</div>
+          <a href="https://github.com/MaazAli8460?tab=repositories" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Agentic AI / LLM Projects</div>
+        <div class="proj-desc">Coursework and personal projects using LangChain, LangGraph, ChromaDB, Pinecone, and the OpenAI API for building RAG pipelines, agents, and vector-search applications.</div>
+        <div class="proj-tags">
+          <span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">ChromaDB</span><span class="tag">Pinecone</span><span class="tag">OpenAI</span>
+        </div>
+      </div>
+
+      <!-- GAMES -->
+      <div class="proj-card" data-cats="games">
+        <div class="proj-card-top">
+          <div class="proj-icon">🎮</div>
+          <a href="https://github.com/MaazAli8460?tab=repositories" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">C++ / SFML Games</div>
+        <div class="proj-desc">Game development projects built with C++ and SFML as part of CS coursework. Includes 2D games leveraging SFML for graphics, input handling, and game loop logic.</div>
+        <div class="proj-tags">
+          <span class="tag">C++</span><span class="tag">SFML</span><span class="tag">OOP</span><span class="tag">Game Dev</span>
+        </div>
+      </div>
+
+      <!-- SYSTEMS -->
+      <div class="proj-card" data-cats="systems">
+        <div class="proj-card-top">
+          <div class="proj-icon">⚙️</div>
+          <a href="https://github.com/MaazAli8460?tab=repositories" target="_blank" class="proj-gh-link" title="View on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="proj-name">Systems / OS Projects</div>
+        <div class="proj-desc">Low-level systems programming projects in C, C++, and Assembly Language covering OS concepts such as process scheduling, memory management, and system calls.</div>
+        <div class="proj-tags">
+          <span class="tag">C</span><span class="tag">C++</span><span class="tag">Assembly</span><span class="tag">OS Concepts</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- "More on GitHub" nudge -->
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="https://github.com/MaazAli8460?tab=repositories" target="_blank" class="btn-outline">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View all 37 repositories on GitHub
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-hdr">
+      <div class="section-label">// 04 — skills</div>
+      <h2 class="section-title">Tech Stack</h2>
+      <p class="section-sub">Languages, frameworks, and tools I work with regularly.</p>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span>💻</span> Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span><span class="tag">C/C++</span><span class="tag">Java</span>
+          <span class="tag">JavaScript</span><span class="tag">C#</span><span class="tag">SQL</span>
+          <span class="tag">Dart</span><span class="tag">HTML/CSS</span><span class="tag">Assembly</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span>🤖</span> ML / DL / GenAI</div>
+        <div class="skill-tags">
+          <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Keras</span>
+          <span class="tag">scikit-learn</span><span class="tag">HuggingFace</span><span class="tag">OpenAI API</span>
+          <span class="tag">FAISS</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span>🦾</span> Agentic AI</div>
+        <div class="skill-tags">
+          <span class="tag">LangChain</span><span class="tag">LangGraph</span>
+          <span class="tag">ChromaDB</span><span class="tag">Pinecone</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span>☁️</span> Cloud & DevOps</div>
+        <div class="skill-tags">
+          <span class="tag">AWS EC2</span><span class="tag">AWS Lambda</span><span class="tag">AWS EKS</span>
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span>
+          <span class="tag">Ansible</span><span class="tag">ArgoCD</span><span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span>🗄️</span> Databases & Frameworks</div>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">SQL Server</span>
+          <span class="tag">Flask</span><span class="tag">Node.js</span><span class="tag">React</span>
+          <span class="tag">Flutter</span><span class="tag">JavaFX</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-hdr">
+      <div class="section-label">// 05 — education</div>
+      <h2 class="section-title">Academic Background</h2>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">BS Computer Science</div>
+        <div class="edu-school">National University of Computer and Emerging Sciences (FAST-NUCES)</div>
+        <div class="edu-date">08/2022 — 08/2026 · Islamabad, Pakistan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="section-label" style="text-align:center">// 06 — contact</div>
+      <h2 class="section-title" style="text-align:center">Let's Connect</h2>
+      <p class="section-sub" style="text-align:center;margin:0 auto">
+        Open to internships, collaborations, and interesting conversations about DevOps, ML, and open source.
+      </p>
+      <div class="contact-links">
+
+        <a href="mailto:maazali8460@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Me
+        </a>
+
+        <a href="https://github.com/MaazAli8460" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+
+        <a href="https://linkedin.com/in/maaz-ali-8460-helloworld" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+
+        <a href="tel:+923356795454" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +92 335 679 5454
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 Maaz Ali · Islamabad, Pakistan</div>
+  <div class="footer-text">Built with HTML · CSS · JS</div>
+</footer>
+
+<script>
+  // Theme toggle
+  const btn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  const saved = localStorage.getItem('theme') || 'dark';
+  html.setAttribute('data-theme', saved);
+  btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+
+  btn.addEventListener('click', () => {
+    const cur = html.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  });
+
+  // Project filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projCards = document.querySelectorAll('.proj-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projCards.forEach(card => {
+        const cats = card.dataset.cats || '';
+        if (filter === 'all' || cats.split(' ').includes(filter)) {
+          card.classList.remove('hidden');
+          // re-trigger animation
+          card.classList.remove('visible');
+          requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('visible')));
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('visible');
+        }
+      });
+    });
+  });
+  const reveals = document.querySelectorAll('.tl-item, .oss-card, .proj-card, .skill-group');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
